@@ -1,0 +1,536 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\POC\\SmartInventory\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|d:\\poc\\smartinventory\\shared\\communication\\servicecaller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|solutionrelative:shared\\communication\\servicecaller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\controllers\\configcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\controllers\\configcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\POC\\SmartInventory\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\appsettings.docker.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\appsettings.docker.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\program_old.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\program_old.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|d:\\poc\\smartinventory\\shared\\communication\\iservicecaller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|solutionrelative:shared\\communication\\iservicecaller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|d:\\poc\\smartinventory\\servicea\\controllers\\serviceacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43F899EE-7934-47A8-A124-0224F4A67FB4}|ServiceA\\ServiceA.csproj|solutionrelative:servicea\\controllers\\serviceacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|d:\\poc\\smartinventory\\smartinventory\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C8042E35-7B0A-4903-BCD2-B96A46B0EDCF}|SmartInventory\\ServiceAuth.csproj|solutionrelative:smartinventory\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\controllers\\servicebcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\controllers\\servicebcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|d:\\poc\\smartinventory\\shared\\messaging\\kafkaproducer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|solutionrelative:shared\\messaging\\kafkaproducer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|d:\\poc\\smartinventory\\shared\\business\\iactionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|solutionrelative:shared\\business\\iactionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|d:\\poc\\smartinventory\\shared\\business\\actionhandlerfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18A611EF-42C0-4663-B753-251A71B48534}|Shared\\Shared.csproj|solutionrelative:shared\\business\\actionhandlerfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|d:\\poc\\smartinventory\\serviceb\\consumer\\servicebconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DD07A2FB-CBBB-4BDA-A29F-1AC720BB14C0}|ServiceB\\ServiceB.csproj|solutionrelative:serviceb\\consumer\\servicebconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 23,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\docker-compose.yml",
+              "RelativeDocumentMoniker": "docker-compose.yml",
+              "ToolTip": "D:\\POC\\SmartInventory\\docker-compose.yml",
+              "RelativeToolTip": "docker-compose.yml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2025-09-02T04:30:09.203Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\appsettings.json",
+              "RelativeDocumentMoniker": "ServiceB\\appsettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\appsettings.json",
+              "RelativeToolTip": "ServiceB\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-02T06:12:34.846Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\appsettings.json",
+              "RelativeDocumentMoniker": "ServiceA\\appsettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\appsettings.json",
+              "RelativeToolTip": "ServiceA\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-02T05:56:01.255Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6324226f-61b6-4f28-92ee-18d4b5fe1e48}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:137:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:136:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{90243340-bd7a-11d0-93ef-00a0c90f2734}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1407904778:0:{81164725-9a96-4ece-a4cb-440d8fd285e5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Program_old.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Program_old.cs",
+              "RelativeDocumentMoniker": "SmartInventory\\Program_old.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Program_old.cs",
+              "RelativeToolTip": "SmartInventory\\Program_old.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAACwAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:20:25.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "WeatherForecast.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\WeatherForecast.cs",
+              "RelativeDocumentMoniker": "ServiceB\\WeatherForecast.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\WeatherForecast.cs",
+              "RelativeToolTip": "ServiceB\\WeatherForecast.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T05:39:37.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.Docker.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.Docker.json",
+              "RelativeDocumentMoniker": "SmartInventory\\appsettings.Docker.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.Docker.json",
+              "RelativeToolTip": "SmartInventory\\appsettings.Docker.json",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-08T07:29:12.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.json",
+              "RelativeDocumentMoniker": "SmartInventory\\appsettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.json",
+              "RelativeToolTip": "SmartInventory\\appsettings.json",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAEEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-08T12:05:34.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "SmartInventory\\appsettings.Development.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\appsettings.Development.json",
+              "RelativeToolTip": "SmartInventory\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-08T07:37:57.81Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ConfigController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\ConfigController.cs",
+              "RelativeDocumentMoniker": "SmartInventory\\Controllers\\ConfigController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\ConfigController.cs",
+              "RelativeToolTip": "SmartInventory\\Controllers\\ConfigController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwA4AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T07:28:58.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "ServiceA\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\Properties\\launchSettings.json",
+              "RelativeToolTip": "ServiceA\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-08T07:01:45.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Program.cs",
+              "RelativeDocumentMoniker": "SmartInventory\\Program.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Program.cs",
+              "RelativeToolTip": "SmartInventory\\Program.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAuwHAAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T06:07:29.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ServiceCaller.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\Shared\\Communication\\ServiceCaller.cs",
+              "RelativeDocumentMoniker": "Shared\\Communication\\ServiceCaller.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\Shared\\Communication\\ServiceCaller.cs",
+              "RelativeToolTip": "Shared\\Communication\\ServiceCaller.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAwwEAAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T05:59:53.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "IServiceCaller.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\Shared\\Communication\\IServiceCaller.cs",
+              "RelativeDocumentMoniker": "Shared\\Communication\\IServiceCaller.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\Shared\\Communication\\IServiceCaller.cs",
+              "RelativeToolTip": "Shared\\Communication\\IServiceCaller.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T05:59:41.763Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "SmartInventory\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Properties\\launchSettings.json",
+              "RelativeToolTip": "SmartInventory\\Properties\\launchSettings.json",
+              "ViewState": "AgIAABMAAAAAAAAAAAAUwCIAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-05T12:04:12.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "ServiceB\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\Properties\\launchSettings.json",
+              "RelativeToolTip": "ServiceB\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-05T12:02:55.831Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Dockerfile",
+              "RelativeDocumentMoniker": "SmartInventory\\Dockerfile",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Dockerfile",
+              "RelativeToolTip": "SmartInventory\\Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-09-05T09:41:40.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\Dockerfile",
+              "RelativeDocumentMoniker": "ServiceA\\Dockerfile",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\Dockerfile",
+              "RelativeToolTip": "ServiceA\\Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-09-05T07:00:48.026Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "ServiceA\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "ServiceA\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAAC0AAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-05T06:58:25.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "ServiceB\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "ServiceB\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA6wCAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-05T06:58:25.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ServiceBConsumer.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\Consumer\\ServiceBConsumer.cs",
+              "RelativeDocumentMoniker": "ServiceB\\Consumer\\ServiceBConsumer.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\Consumer\\ServiceBConsumer.cs",
+              "RelativeToolTip": "ServiceB\\Consumer\\ServiceBConsumer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T04:50:38.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "KafkaProducer.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\Shared\\Messaging\\KafkaProducer.cs",
+              "RelativeDocumentMoniker": "Shared\\Messaging\\KafkaProducer.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\Shared\\Messaging\\KafkaProducer.cs",
+              "RelativeToolTip": "Shared\\Messaging\\KafkaProducer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T04:48:45.9Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ActionHandlerFactory.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\Shared\\Business\\ActionHandlerFactory.cs",
+              "RelativeDocumentMoniker": "Shared\\Business\\ActionHandlerFactory.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\Shared\\Business\\ActionHandlerFactory.cs",
+              "RelativeToolTip": "Shared\\Business\\ActionHandlerFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T04:48:20.048Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "IActionHandler.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\Shared\\Business\\IActionHandler.cs",
+              "RelativeDocumentMoniker": "Shared\\Business\\IActionHandler.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\Shared\\Business\\IActionHandler.cs",
+              "RelativeToolTip": "Shared\\Business\\IActionHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T11:14:31.519Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ServiceBController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\Controllers\\ServiceBController.cs",
+              "RelativeDocumentMoniker": "ServiceB\\Controllers\\ServiceBController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\Controllers\\ServiceBController.cs",
+              "RelativeToolTip": "ServiceB\\Controllers\\ServiceBController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAwAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T10:55:12.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceB\\Program.cs",
+              "RelativeDocumentMoniker": "ServiceB\\Program.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceB\\Program.cs",
+              "RelativeToolTip": "ServiceB\\Program.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAiwA4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T10:51:34.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ServiceAController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\Controllers\\ServiceAController.cs",
+              "RelativeDocumentMoniker": "ServiceA\\Controllers\\ServiceAController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\Controllers\\ServiceAController.cs",
+              "RelativeToolTip": "ServiceA\\Controllers\\ServiceAController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T09:06:51.14Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "SmartInventory\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "SmartInventory\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T06:51:37.307Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "SmartInventory\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\SmartInventory\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "SmartInventory\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAiwCAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T06:51:37.475Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\POC\\SmartInventory\\ServiceA\\Program.cs",
+              "RelativeDocumentMoniker": "ServiceA\\Program.cs",
+              "ToolTip": "D:\\POC\\SmartInventory\\ServiceA\\Program.cs",
+              "RelativeToolTip": "ServiceA\\Program.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAiwAwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T05:46:38.068Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

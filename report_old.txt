@@ -1,0 +1,1077 @@
+==== File: D:\POC\SmartInventory\docker-compose.yml ====
+version: '3.9'
+
+services:
+
+  serviceauth:
+    build:
+      context: .
+      dockerfile: SmartInventory/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    networks:
+      - smartinventory-net
+
+  servicea:
+    build:
+      context: .
+      dockerfile: ServiceA/Dockerfile
+    # depends_on:
+    #   - kafka
+    ports:
+      - "6001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ServiceUrls__ServiceAuth=http://serviceauth:8080
+    networks:
+      - smartinventory-net
+
+  serviceb:
+    build:
+      context: .
+      dockerfile: ServiceB/Dockerfile
+    # depends_on:
+    #   - kafka
+    ports:
+      - "6002:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ServiceUrls__ServiceAuth=http://serviceauth:8080
+    networks:
+      - smartinventory-net
+
+networks:
+  smartinventory-net:
+    driver: bridge
+
+==== File: D:\POC\SmartInventory\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\ServiceA\Program.cs ====
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Shared.Communication;
+using Shared.Messaging;
+using System.Text;
+
+namespace SmartInventory.ServiceA
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            var jwtSettings = builder.Configuration.GetSection("Jwt");
+            //var audiences = jwtSettings["Audience"]!.Split(';');
+            // Add JWT Authentication
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddHttpClient();
+            builder.Services.AddScoped<IServiceCaller, ServiceCaller>();
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                        ValidIssuer = jwtSettings["Issuer"],
+                        ValidAudience = jwtSettings["Audience"],
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(jwtSettings["Key"]!))
+                    };
+                    options.Events = new JwtBearerEvents
+                    {
+                        OnMessageReceived = ctx =>
+                        {
+                            Console.WriteLine($"[ServiceA] Raw Authorization: {ctx.Request.Headers["Authorization"]}");
+                            Console.WriteLine($"[ServiceA] Extracted Token: {ctx.Token}");
+                            return Task.CompletedTask;
+                        },
+                        OnAuthenticationFailed = ctx =>
+                        {
+                            Console.WriteLine($"[ServiceA] JWT failed: {ctx.Exception}");
+                            return Task.CompletedTask;
+                        },
+                        OnTokenValidated = ctx =>
+                        {
+                            Console.WriteLine("[ServiceA] JWT validated successfully!");
+                            return Task.CompletedTask;
+                        }
+                    };
+                });
+
+            builder.Services.AddAuthorization();
+            builder.Services.AddControllers();
+
+            var app = builder.Build();
+
+            app.UseHttpsRedirection();
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"{DateTime.Now.ToString("yyyy - MM - dd HH: mm:ss")}");
+                Console.WriteLine($"[ServiceA] Incoming request: {context.Request.Method} {context.Request.Path}");
+                Console.WriteLine($"[ServiceA] Auth Header: {context.Request.Headers["Authorization"]}");
+                await next();
+            });
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.MapControllers();
+
+            app.Run();
+        }
+    }
+}
+==== File: D:\POC\SmartInventory\ServiceA\WeatherForecast.cs ====
+namespace SmartInventory.ServiceA
+{
+    public class WeatherForecast
+    {
+        public DateOnly Date { get; set; }
+
+        public int TemperatureC { get; set; }
+
+        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+
+        public string? Summary { get; set; }
+    }
+}
+
+==== File: D:\POC\SmartInventory\ServiceA\appsettings.Development.json ====
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+==== File: D:\POC\SmartInventory\ServiceA\appsettings.json ====
+{
+  "Jwt": {
+    "Key": "ThisIsASuperLongSecretKeyForJwtAuth12345!",
+    "Issuer": "SmartInventory.Identity",
+    "Audience": "SmartInventory.ApiGateway"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ServiceUrls": {
+    "ServiceAuth": "https://localhost:5001"
+  }
+}
+
+==== File: D:\POC\SmartInventory\ServiceA\Dockerfile ====
+# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+# This stage is used when running from VS in fast mode (Default for Debug configuration)
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER $APP_UID
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+
+# This stage is used to build the service project
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+COPY ["ServiceA/ServiceA.csproj", "ServiceA/"]
+RUN dotnet restore "./ServiceA/ServiceA.csproj"
+COPY . .
+WORKDIR "/src/ServiceA"
+RUN dotnet build "./ServiceA.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# This stage is used to publish the service project to be copied to the final stage
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./ServiceA.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ServiceA.dll"]
+==== File: D:\POC\SmartInventory\ServiceA\Controllers\WeatherForecastController.cs ====
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shared.Communication;
+using System.Net.Http.Headers;
+
+namespace SmartInventory.ServiceA.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize]
+    public class WeatherController : ControllerBase
+    {
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IServiceCaller _serviceCaller;
+        public WeatherController(IHttpClientFactory httpClientFactory, IServiceCaller serviceCaller)
+        {
+            _httpClientFactory = httpClientFactory;
+            _serviceCaller = serviceCaller;
+        }
+        [HttpGet("forecast")]
+        public IActionResult GetForecast()
+        {
+            var forecast = new[]
+            {
+                new { Date = DateTime.Now, TempC = 25, Summary = "Service A Sunny" },
+                new { Date = DateTime.Now.AddDays(1), TempC = 28, Summary = "Service A Cloudy" }
+            };
+            return Ok(forecast);
+        }
+
+        [HttpGet("ForecastFromServiceB")]
+        public async Task<IActionResult> GetForecastFromServiceB()
+        {
+            var token = HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
+            var client = _httpClientFactory.CreateClient();
+            client.BaseAddress = new Uri("https://localhost:6002");
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var response = await client.GetStringAsync("/api/weather/forecast");
+            return Content(response, "application/json");
+        }
+
+        [HttpGet("ForecastServiceB")]
+        public async Task<IActionResult> GetForecastServiceB()
+        {
+            var response = await _serviceCaller.CallAsync("ServiceB", "/api/weather/forecast");
+            return Content(response, "application/json");
+        }
+    }
+}
+
+==== File: D:\POC\SmartInventory\ServiceA\Controllers\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\ServiceA\Properties\launchSettings.json ====
+{
+  "profiles": {
+    "ServiceA": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:6001"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8080",
+        "ASPNETCORE_HTTP_PORTS": "8081"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  }
+}
+==== File: D:\POC\SmartInventory\ServiceA\Properties\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\ServiceB\Program.cs ====
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using ServiceB.Consumers;
+using Shared.Business.Handlers;
+using Shared.Business;
+using Shared.Messaging;
+using System.Text;
+using Shared.Communication;
+
+namespace SmartInventory.ServiceB
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            var jwtSettings = builder.Configuration.GetSection("Jwt");
+
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddHttpClient();
+            builder.Services.AddScoped<IServiceCaller, ServiceCaller>();
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                        ValidIssuer = jwtSettings["Issuer"],
+                        ValidAudience = jwtSettings["Audience"],
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(jwtSettings["Key"]!))
+                    };
+                    options.Events = new JwtBearerEvents
+                    {
+                        OnMessageReceived = ctx =>
+                        {
+                            Console.WriteLine($"[ServiceB] Raw Authorization: {ctx.Request.Headers["Authorization"]}");
+                            Console.WriteLine($"[ServiceB] Extracted Token: {ctx.Token}");
+                            return Task.CompletedTask;
+                        },
+                        OnAuthenticationFailed = ctx =>
+                        {
+                            Console.WriteLine($"[ServiceB] JWT failed: {ctx.Exception}");
+                            return Task.CompletedTask;
+                        },
+                        OnTokenValidated = ctx =>
+                        {
+                            Console.WriteLine("[ServiceB] JWT validated successfully!");
+                            return Task.CompletedTask;
+                        }
+                    };
+                });
+
+            builder.Services.AddAuthorization();
+            builder.Services.AddControllers();
+
+            var app = builder.Build();
+
+            app.UseHttpsRedirection();
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"{DateTime.Now.ToString("yyyy - MM - dd HH: mm:ss")}");
+                Console.WriteLine($"[ServiceB] Incoming request: {context.Request.Method} {context.Request.Path}");
+                Console.WriteLine($"[ServiceB] Auth Header: {context.Request.Headers["Authorization"]}");
+                await next();
+            });
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.MapControllers();
+
+            app.Run();
+        }
+    }
+}
+==== File: D:\POC\SmartInventory\ServiceB\WeatherForecast.cs ====
+namespace SmartInventory.ServiceB
+{
+    public class WeatherForecast
+    {
+        public DateOnly Date { get; set; }
+
+        public int TemperatureC { get; set; }
+
+        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+
+        public string? Summary { get; set; }
+    }
+}
+
+==== File: D:\POC\SmartInventory\ServiceB\appsettings.Development.json ====
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+==== File: D:\POC\SmartInventory\ServiceB\appsettings.json ====
+{
+  "Jwt": {
+    "Key": "ThisIsASuperLongSecretKeyForJwtAuth12345!",
+    "Issuer": "SmartInventory.Identity",
+    "Audience": "SmartInventory.ApiGateway"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ServiceUrls": {
+    "ServiceAuth": "https://localhost:5001"
+  }}
+
+==== File: D:\POC\SmartInventory\ServiceB\Dockerfile ====
+# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+# This stage is used when running from VS in fast mode (Default for Debug configuration)
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER $APP_UID
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+
+# This stage is used to build the service project
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+COPY ["ServiceB/ServiceB.csproj", "ServiceB/"]
+RUN dotnet restore "./ServiceB/ServiceB.csproj"
+COPY . .
+WORKDIR "/src/ServiceB"
+RUN dotnet build "./ServiceB.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# This stage is used to publish the service project to be copied to the final stage
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./ServiceB.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ServiceB.dll"]
+==== File: D:\POC\SmartInventory\ServiceB\Controllers\WeatherForecastController.cs ====
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using Shared.Communication;
+
+namespace SmartInventory.ServiceB.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize]
+    public class WeatherController : ControllerBase
+    {
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IServiceCaller _serviceCaller;
+        public WeatherController(IHttpClientFactory httpClientFactory, IServiceCaller serviceCaller)
+        {
+            _httpClientFactory = httpClientFactory;
+            _serviceCaller = serviceCaller;
+        }
+        [HttpGet("forecast")]
+        public IActionResult GetForecast()
+        {
+            var forecast = new[]
+            {
+                new { Date = DateTime.Now, TempC = 25, Summary = "Service B Sunny" },
+                new { Date = DateTime.Now.AddDays(1), TempC = 28, Summary = "Service B Cloudy" }
+            };
+            return Ok(forecast);
+        }
+        [HttpGet("ForecastFromServiceA")]
+        public async Task<IActionResult> GetForecastFromServiceA()
+        {
+            var token = HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
+            var client = _httpClientFactory.CreateClient();
+            client.BaseAddress = new Uri("https://localhost:6001");
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var response = await client.GetStringAsync("/api/weather/forecast");
+            return Content(response, "application/json");
+        }
+        [HttpGet("ForecastServiceA")]
+        public async Task<IActionResult> GetForecastServiceA()
+        {
+            var response = await _serviceCaller.CallAsync("ServiceA", "/api/weather/forecast");
+            return Content(response, "application/json");
+        }
+    }
+}
+
+==== File: D:\POC\SmartInventory\ServiceB\Controllers\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\ServiceB\Properties\launchSettings.json ====
+{
+  "profiles": {
+    "ServiceB": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": false,
+      "applicationUrl": "https://localhost:6002"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8080",
+        "ASPNETCORE_HTTP_PORTS": "8081"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  }
+}
+==== File: D:\POC\SmartInventory\ServiceB\Properties\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\Shared\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\Shared\Communication\IServiceCaller.cs ====
+﻿using System.Threading.Tasks;
+
+namespace Shared.Communication
+{
+    public interface IServiceCaller
+    {
+        Task<string> CallAsync(string serviceName, string path);
+    }
+}
+
+==== File: D:\POC\SmartInventory\Shared\Communication\ServiceCaller.cs ====
+﻿using System;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
+
+namespace Shared.Communication
+{
+    public class ServiceCaller : IServiceCaller
+    {
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IConfiguration _configuration;
+        private static Dictionary<string, string>? _serviceUrls;
+
+        public ServiceCaller(IHttpClientFactory httpClientFactory, 
+                             IHttpContextAccessor httpContextAccessor,
+                             IConfiguration configuration)
+        {
+            _httpClientFactory = httpClientFactory;
+            _httpContextAccessor = httpContextAccessor;
+            _configuration = configuration;
+        }
+
+        private async Task EnsureServiceUrlsLoaded()
+        {
+            if (_serviceUrls != null) return;
+
+            var client = _httpClientFactory.CreateClient();
+            var serviceAuthUrl = _configuration["ServiceUrls:ServiceAuth"]; // point to ServiceAuth itself
+
+            var response = await client.GetAsync($"{serviceAuthUrl}/config/serviceurls");
+            response.EnsureSuccessStatusCode();
+
+            var json = await response.Content.ReadAsStringAsync();
+            _serviceUrls = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json);
+        }
+
+        public async Task<string> CallAsync(string serviceName, string path)
+        {
+            await EnsureServiceUrlsLoaded();
+            if (!_serviceUrls!.TryGetValue(serviceName, out var baseUrl))
+                throw new ArgumentException($"Unknown service: {serviceName}");
+
+            var client = _httpClientFactory.CreateClient();
+            client.BaseAddress = new Uri(baseUrl);
+
+            // Forward the token from the incoming request
+            var token = _httpContextAccessor.HttpContext?.Request.Headers["Authorization"].ToString();
+            if (!string.IsNullOrEmpty(token))
+            {
+                client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token.Replace("Bearer ", ""));
+            }
+
+            var response = await client.GetAsync(path);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsStringAsync();
+        }
+    }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\Program.cs ====
+﻿using Asp.Versioning;
+using Asp.Versioning.ApiExplorer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Text;
+using Yarp.ReverseProxy;
+using Yarp.ReverseProxy.Transforms;
+
+namespace SmartInventory.ServiceAuth
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            builder.Configuration
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json",
+                             optional: true, reloadOnChange: true)
+                .AddEnvironmentVariables();
+
+            builder.Services.AddControllers();
+
+            builder.Services.AddReverseProxy()
+                .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
+
+            builder.Services.AddApiVersioning(options =>
+            {
+                options.AssumeDefaultVersionWhenUnspecified = true;
+                options.DefaultApiVersion = new ApiVersion(1, 0);
+                options.ReportApiVersions = true;
+            }).AddApiExplorer(options =>
+            {
+                options.GroupNameFormat = "'v'VVV";
+                options.SubstituteApiVersionInUrl = true;
+            });
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(options =>
+            {
+                var provider = builder.Services.BuildServiceProvider()
+                                               .GetRequiredService<IApiVersionDescriptionProvider>();
+
+                foreach (var description in provider.ApiVersionDescriptions)
+                {
+                    options.SwaggerDoc(description.GroupName, new Microsoft.OpenApi.Models.OpenApiInfo
+                    {
+                        Title = "SmartInventory API",
+                        Version = description.ApiVersion.ToString()
+                    });
+                }
+            });
+
+
+            var jwtSettings = builder.Configuration.GetSection("Jwt");
+            var jwtKey = jwtSettings["Key"];
+            //var audiences = jwtSettings["Audience"]!.Split(';');
+            if (string.IsNullOrEmpty(jwtKey))
+                throw new InvalidOperationException("JWT Key is missing in configuration");
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                        ValidIssuer = jwtSettings["Issuer"],
+                        ValidAudience = jwtSettings["Audience"],
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+                    };
+                });
+
+            builder.Services.AddAuthorization();
+
+            
+            var app = builder.Build();
+
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage(); 
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+
+            app.UseHttpsRedirection();
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"{DateTime.Now.ToString("yyyy - MM - dd HH: mm:ss")}");
+                Console.WriteLine($"[ServiceAuth] Incoming request: {context.Request.Method} {context.Request.Path}");
+                Console.WriteLine($"[ServiceAuth] Auth Header: {context.Request.Headers["Authorization"]}");
+                await next();
+            });
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.MapControllers();
+
+            app.MapReverseProxy(); //.RequireAuthorization();
+
+            app.Run();
+        }
+    }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\WeatherForecast.cs ====
+namespace SmartInventory.ServiceAuth
+{
+    public class WeatherForecast
+    {
+        public DateOnly Date { get; set; }
+
+        public int TemperatureC { get; set; }
+
+        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+
+        public string? Summary { get; set; }
+    }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\appsettings.Development.json ====
+{
+  "ServiceUrls": {
+    "ServiceAuth": "https://localhost:5001",
+    "ServiceA": "https://localhost:6001/",
+    "ServiceB": "https://localhost:6002/"
+  },
+  "ReverseProxy": {
+    "Routes": {
+      "serviceA": {
+        "ClusterId": "serviceACluster",
+        "Match": {
+          "Path": "/service-a/{**catch-all}"
+        },
+        "Transforms": [
+          { "PathRemovePrefix": "/service-a" }
+        ]
+      },
+      "serviceB": {
+        "ClusterId": "serviceBCluster",
+        "Match": {
+          "Path": "/service-b/{**catch-all}"
+        },
+        "Transforms": [
+          { "PathRemovePrefix": "/service-b" }
+        ]
+      }
+    },
+    "Clusters": {
+      "serviceACluster": {
+        "Destinations": {
+          "serviceA": { "Address": "https://localhost:6001/" }
+        }
+      },
+      "serviceBCluster": {
+        "Destinations": {
+          "serviceB": { "Address": "https://localhost:6002/" }
+        }
+      }
+    }
+  }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\appsettings.Docker.Development.json ====
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\appsettings.Docker.json ====
+{
+  "ServiceUrls": {
+    "ServiceAuth": "http://serviceauth:8080",
+    "ServiceA": "http://servicea:8080",
+    "ServiceB": "http://serviceb:8080"
+  },
+  "ReverseProxy": {
+    "Routes": {
+      "serviceA": {
+        "ClusterId": "serviceACluster",
+        "Match": {
+          "Path": "/service-a/{**catch-all}"
+        },
+        "Transforms": [
+          { "PathRemovePrefix": "/service-a" }
+        ]
+      },
+      "serviceB": {
+        "ClusterId": "serviceBCluster",
+        "Match": {
+          "Path": "/service-b/{**catch-all}"
+        },
+        "Transforms": [
+          { "PathRemovePrefix": "/service-b" }
+        ]
+      }
+    },
+    "Clusters": {
+      "serviceACluster": {
+        "Destinations": {
+          "serviceA": { "Address": "http://servicea:8080/" }
+        }
+      },
+      "serviceBCluster": {
+        "Destinations": {
+          "serviceB": { "Address": "http://serviceb:8080/" }
+        }
+      }
+    }
+  }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\appsettings.json ====
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "Jwt": {
+    "Key": "ThisIsASuperLongSecretKeyForJwtAuth12345!",
+    "Issuer": "SmartInventory.Identity",
+    "Audience": "SmartInventory.ApiGateway"
+  },
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\Dockerfile ====
+# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+# This stage is used when running from VS in fast mode (Default for Debug configuration)
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER $APP_UID
+WORKDIR /app
+EXPOSE 8080
+#EXPOSE 8081
+
+
+# This stage is used to build the service project
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+COPY ["SmartInventory/ServiceAuth.csproj", "SmartInventory/"]
+RUN dotnet restore "./SmartInventory/ServiceAuth.csproj"
+COPY . .
+WORKDIR "/src/SmartInventory"
+RUN dotnet build "./ServiceAuth.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# This stage is used to publish the service project to be copied to the final stage
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./ServiceAuth.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ServiceAuth.dll"]
+==== File: D:\POC\SmartInventory\SmartInventory\Controllers\AuthController.cs ====
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace SmartInventory.ServiceAuth.Controllers
+{
+    [ApiController]
+    [Route("auth")]
+    public class AuthController : ControllerBase
+    {
+        private readonly IConfiguration _config;
+
+        public AuthController(IConfiguration config)
+        {
+            _config = config;
+        }
+
+        [HttpPost("login")]
+        public IActionResult Login([FromBody] LoginRequest request)
+        {
+            if (request.Username == "admin" && request.Password == "password")
+            {
+                var token = GenerateJwtToken(request.Username);
+                return Ok(new { token });
+            }
+
+            return Unauthorized("Invalid credentials");
+        }
+
+        private string GenerateJwtToken(string username)
+        {
+            var jwtSettings = _config.GetSection("Jwt");
+            //var audiences = jwtSettings["Audience"]!.Split(';');
+            var claims = new[]
+            {
+                new Claim(ClaimTypes.Name, username),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            };
+
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: jwtSettings["Issuer"],
+                audience: jwtSettings["Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(15),
+                signingCredentials: creds);
+            
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+    }
+
+    public class LoginRequest
+    {
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\Controllers\ConfigController.cs ====
+﻿using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("config")]
+public class ConfigController : ControllerBase
+{
+    private readonly IConfiguration _configuration;
+
+    public ConfigController(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
+    [HttpGet("serviceurls")]
+    public IActionResult GetServiceUrls()
+    {
+        var urls = _configuration.GetSection("ServiceUrls").Get<Dictionary<string, string>>();
+        return Ok(urls);
+    }
+
+    [HttpGet("jwt")]
+    public IActionResult GetJWTDetails()
+    {
+        var urls = _configuration.GetSection("Jwt").Get<Dictionary<string, string>>();
+        return Ok(urls);
+    }
+}
+
+==== File: D:\POC\SmartInventory\SmartInventory\Controllers\WeatherForecastController.cs ====
+using Asp.Versioning;
+using Microsoft.AspNetCore.Mvc;
+
+namespace SmartInventory.ServiceAuth.Controllers;
+
+[ApiController]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/[controller]")]
+public class WeatherForecastController : ControllerBase
+{
+    private static readonly string[] Summaries = new[]
+    {
+        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    };
+
+    private readonly ILogger<WeatherForecastController> _logger;
+
+    public WeatherForecastController(ILogger<WeatherForecastController> logger)
+    {
+        _logger = logger;
+    }
+
+    [HttpGet(Name = "GetWeatherForecast")]
+    public IEnumerable<WeatherForecast> Get()
+    {
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        })
+        .ToArray();
+    }
+}
+
+[ApiController]
+[ApiVersion("2.0")]
+[Route("api/v{version:apiVersion}/We")]
+public class WeatherForecastV2Controller : ControllerBase
+{
+    private static readonly string[] Summaries = new[]
+    {
+        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    };
+
+    private readonly ILogger<WeatherForecastV2Controller> _logger;
+
+    public WeatherForecastV2Controller(ILogger<WeatherForecastV2Controller> logger)
+    {
+        _logger = logger;
+    }
+
+    [HttpGet(Name = "GetWeatherForecast1")]
+    public IEnumerable<WeatherForecast> Get()
+    {
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        })
+        .ToArray();
+    }
+}
+==== File: D:\POC\SmartInventory\SmartInventory\Controllers\Dockerfile ====
+
+==== File: D:\POC\SmartInventory\SmartInventory\Properties\launchSettings.json ====
+{
+  "profiles": {
+    "Dev": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:5001"
+    },
+    "UAT": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Staging"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:5002"
+    },
+    "Prod": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Production"
+      },
+      "dotnetRunMessages": false,
+      "applicationUrl": "https://localhost:5003"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8080",
+        "ASPNETCORE_HTTP_PORTS": "8081"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:5001",
+      "sslPort": 44373
+    }
+  }
+}
+==== File: D:\POC\SmartInventory\SmartInventory\Properties\Dockerfile ====
+

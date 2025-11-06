@@ -1,0 +1,53 @@
+[
+  {
+    "ContainingType": "ServiceB.Controllers.ServiceBController",
+    "Method": "CallServiceA",
+    "RelativePath": "api/ServiceB/call-servicea",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "action",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "payload",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartInventory.ServiceB.Controllers.WeatherController",
+    "Method": "GetForecast",
+    "RelativePath": "api/Weather/forecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartInventory.ServiceB.Controllers.WeatherController",
+    "Method": "GetForecastFromServiceA",
+    "RelativePath": "api/Weather/ForecastFromServiceA",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartInventory.ServiceB.Controllers.WeatherController",
+    "Method": "GetForecastServiceA",
+    "RelativePath": "api/Weather/ForecastServiceA",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

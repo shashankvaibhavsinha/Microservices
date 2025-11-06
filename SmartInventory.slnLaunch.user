@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "SmartInventory\\ServiceAuth.csproj",
+        "Action": "Start",
+        "DebugTarget": "Dev"
+      },
+      {
+        "Path": "ServiceA\\ServiceA.csproj",
+        "Action": "Start",
+        "DebugTarget": "ServiceA"
+      },
+      {
+        "Path": "ServiceB\\ServiceB.csproj",
+        "Action": "Start",
+        "DebugTarget": "ServiceB"
+      }
+    ]
+  }
+]

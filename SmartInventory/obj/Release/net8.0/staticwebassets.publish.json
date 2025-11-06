@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "HQu4zmyue3acSXYTnCjkhijWlP0n0rRrJndKih/d7bU=",
+  "Source": "ServiceAuth",
+  "BasePath": "_content/ServiceAuth",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

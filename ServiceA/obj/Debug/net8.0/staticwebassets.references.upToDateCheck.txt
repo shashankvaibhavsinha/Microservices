@@ -1,0 +1,7 @@
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json
+D:\POC\SmartInventory\ServiceB\obj\Debug\net8.0\staticwebassets.build.json

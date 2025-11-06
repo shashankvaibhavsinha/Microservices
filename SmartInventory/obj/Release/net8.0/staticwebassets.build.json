@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "vWET/MexUKSXWJfv6CO36qHDDtVS6oBVKjUxJFMICZw=",
+  "Source": "ServiceAuth",
+  "BasePath": "_content/ServiceAuth",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
